@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c1830">
+  <title>GREAT CHAT — Connect. Share. Belong.</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230c1830'/%3E%3Ctext x='50' y='74' font-size='76' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%2338bdf8'%3EG%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="GREAT CHAT home">
+      <span class="brand-mark">G</span>
+      <span>GREAT <b>CHAT</b></span>
+    </a>
+
+    <label class="search-box">
+      <i data-lucide="search"></i>
+      <input id="globalSearch" type="search" placeholder="Search GREAT CHAT">
+    </label>
+
+    <div class="top-actions">
+      <button class="icon-button" id="topHome" aria-label="Home"><i data-lucide="house"></i></button>
+      <button class="icon-button" id="topMessages" aria-label="Messages"><i data-lucide="message-circle"></i></button>
+      <button class="icon-button" id="topNotifications" aria-label="Notifications"><i data-lucide="bell"></i><span class="notification-dot"></span></button>
+      <button class="profile-button" id="profileButton" aria-label="Profile"><span id="topAvatar">G</span></button>
+      <button class="btn btn-small btn-outline" id="topSignIn">Sign in</button>
+      <button class="btn btn-small btn-primary" id="topSignUp">Join now</button>
+    </div>
+  </header>
+
+  <main class="app-layout" id="home">
+
+    <aside class="left-sidebar">
+      <div class="sidebar-user">
+        <div class="avatar avatar-large" id="sidebarAvatar">G</div>
+        <div class="user-details">
+          <strong id="sidebarName">Welcome to GREAT CHAT</strong>
+          <span id="sidebarStatus">Your community starts here</span>
+        </div>
+      </div>
+
+      <p class="sidebar-label">MENU</p>
+      <nav class="side-nav">
+        <button class="side-link active" data-view="feed"><i data-lucide="house"></i> Home feed</button>
+        <button class="side-link" data-view="messages"><i data-lucide="message-circle"></i> Messages <span class="side-count">3</span></button>
+        <button class="side-link" data-view="friends"><i data-lucide="users"></i> Friends</button>
+        <button class="side-link" data-view="groups"><i data-lucide="users-round"></i> Communities</button>
+        <button class="side-link" data-view="saved"><i data-lucide="bookmark"></i> Saved posts</button>
+      </nav>
+
+      <p class="sidebar-label">YOUR SPACE</p>
+      <nav class="side-nav">
+        <button class="side-link" data-view="profile"><i data-lucide="user-round"></i> My profile</button>
+        <button class="side-link" data-view="settings"><i data-lucide="settings"></i> Settings</button>
+      </nav>
+
+      <div class="sidebar-promo">
+        <div class="promo-icon"><i data-lucide="heart-handshake"></i></div>
+        <strong>Stay connected.</strong>
+        <p>Good people. Great conversations. One community.</p>
+        <button id="sidebarJoin">Join the community <i data-lucide="arrow-up-right"></i></button>
+      </div>
+
+      <button class="side-link signout-link hidden" id="sideSignOut"><i data-lucide="log-out"></i> Sign out</button>
+    </aside>
+
+    <section class="main-content">
+
+      <section class="view-panel active" id="feedView">
+        <div class="welcome-banner">
+          <div>
+            <span class="banner-eyebrow">WELCOME TO YOUR COMMUNITY</span>
+            <h1>Connect with your <span>world.</span></h1>
+            <p>Catch up with friends, share your moments and discover new communities.</p>
+            <button class="btn btn-primary" id="bannerJoin">Get started <i data-lucide="arrow-right"></i></button>
+          </div>
+          <div class="banner-art">
+            <div class="banner-circle circle-one"></div>
+            <div class="banner-circle circle-two"></div>
+            <div class="banner-g">G</div>
+            <i class="banner-float icon-chat" data-lucide="message-circle"></i>
+            <i class="banner-float icon-users" data-lucide="users"></i>
+            <i class="banner-float icon-heart" data-lucide="heart"></i>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <div>
+            <h2>What's happening?</h2>
+            <p>Share something with your community.</p>
+          </div>
+        </div>
+
+        <div class="create-post card">
+          <div class="avatar" id="composerAvatar">G</div>
+          <button class="post-placeholder" id="openPost">What's on your mind?</button>
+          <button class="composer-image" id="photoPost" aria-label="Add a photo"><i data-lucide="image"></i></button>
+        </div>
+
+        <div class="feed-tabs">
+          <button class="feed-tab active" data-filter="all">For you</button>
+          <button class="feed-tab" data-filter="popular">Popular</button>
+          <button class="feed-tab" data-filter="recent">Recent</button>
+        </div>
+
+        <div class="post-list" id="postList">
+          <article class="post-card card" data-category="popular">
+            <div class="post-header">
+              <div class="avatar avatar-purple">A</div>
+              <div class="post-author">
+                <strong>Alex Morgan <span class="verified">✓</span></strong>
+                <small>Community member · 20 min ago</small>
+              </div>
+              <button class="more-button" aria-label="More options"><i data-lucide="ellipsis"></i></button>
+            </div>
+            <p class="post-text">A new day, a new opportunity to connect with amazing people. Happy to be part of this community! 💙</p>
+            <div class="post-art post-art-blue">
+              <div class="post-art-content">
+                <span>GREAT CHAT COMMUNITY</span>
+                <strong>Connect.<br>Share.<br>Belong.</strong>
+              </div>
+              <div class="post-art-letter">G</div>
+            </div>
+            <div class="post-stats"><span><i data-lucide="heart"></i> <b class="like-count">24</b> likes</span><span>8 comments</span></div>
+            <div class="post-actions">
+              <button class="post-action like-button"><i data-lucide="heart"></i> Like</button>
+              <button class="post-action comment-button"><i data-lucide="message-circle"></i> Comment</button>
+              <button class="post-action share-button"><i data-lucide="share-2"></i> Share</button>
+            </div>
+          </article>
+
+          <article class="post-card card" data-category="recent">
+            <div class="post-header">
+              <div class="avatar avatar-green">M</div>
+              <div class="post-author">
+                <strong>Mary Johnson</strong>
+                <small>Community member · 1 hour ago</small>
+              </div>
+              <button class="more-button" aria-label="More options"><i data-lucide="ellipsis"></i></button>
+            </div>
+            <p class="post-text">What's one thing that made you smile today? Let's spread some positivity in the comments! 😊</p>
+            <div class="post-stats"><span><i data-lucide="heart"></i> <b class="like-count">16</b> likes</span><span>12 comments</span></div>
+            <div class="post-actions">
+              <button class="post-action like-button"><i data-lucide="heart"></i> Like</button>
+              <button class="post-action comment-button"><i data-lucide="message-circle"></i> Comment</button>
+              <button class="post-action share-button"><i data-lucide="share-2"></i> Share</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view-panel" id="messagesView">
+        <div class="page-heading">
+          <div><h1>Messages</h1><p>Your conversations in one place.</p></div>
+          <button class="btn btn-primary" id="newMessage"><i data-lucide="plus"></i> New chat</button>
+        </div>
+        <div class="messages-layout card">
+          <div class="conversation-list">
+            <div class="conversation-search"><i data-lucide="search"></i><input id="chatSearch" placeholder="Search conversations"></div>
+            <button class="conversation active" data-person="Alex Morgan">
+              <span class="avatar avatar-purple">A</span><span class="conversation-info"><strong>Alex Morgan</strong><small>Hey! How are you?</small></span><span class="conversation-meta">09:30 <i></i></span>
+            </button>
+            <button class="conversation" data-person="Mary Johnson">
+              <span class="avatar avatar-green">M</span><span class="conversation-info"><strong>Mary Johnson</strong><small>See you soon!</small></span><span class="conversation-meta">Yesterday</span>
+            </button>
+            <button class="conversation" data-person="James Brown">
+              <span class="avatar avatar-orange">J</span><span class="conversation-info"><strong>James Brown</strong><small>That sounds great.</small></span><span class="conversation-meta">Mon</span>
+            </button>
+          </div>
+          <div class="chat-area">
+            <div class="chat-empty" id="chatEmpty">
+              <div class="empty-chat-icon"><i data-lucide="messages-square"></i></div>
+              <h3>Your conversations</h3>
+              <p>Select a conversation to view this sample chat interface.</p>
+            </div>
+            <div class="chat-conversation hidden" id="chatConversation">
+              <div class="chat-header"><span class="avatar avatar-purple" id="chatAvatar">A</span><div><strong id="chatPersonName">Alex Morgan</strong><small><span class="online-indicator"></span> Sample conversation</small></div><button class="icon-button"><i data-lucide="phone"></i></button></div>
+              <div class="chat-messages" id="chatMessages">
+                <div class="bubble received">Hey! Welcome to GREAT CHAT 👋</div>
+                <div class="bubble sent">Thanks! Happy to be here.</div>
+                <div class="bubble received">Let's connect and share ideas!</div>
+              </div>
+              <form class="chat-compose" id="chatForm"><button type="button" class="icon-button" id="attachButton"><i data-lucide="paperclip"></i></button><input id="chatInput" placeholder="Write a message..." autocomplete="off"><button class="send-button" type="submit" aria-label="Send message"><i data-lucide="send"></i></button></form>
+              <p class="demo-note">Sample interface — messages are not sent to other users yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view-panel" id="friendsView">
+        <div class="page-heading"><div><h1>Friends</h1><p>People make every connection special.</p></div><button class="btn btn-primary" id="findFriends"><i data-lucide="user-plus"></i> Find people</button></div>
+        <div class="people-grid">
+          <article class="person-card card"><div class="person-cover cover-blue"></div><div class="person-avatar avatar-purple">A</div><h3>Alex Morgan</h3><p>Community member</p><button class="btn btn-primary friend-button">Add friend</button></article>
+          <article class="person-card card"><div class="person-cover cover-purple"></div><div class="person-avatar avatar-green">M</div><h3>Mary Johnson</h3><p>Community member</p><button class="btn btn-primary friend-button">Add friend</button></article>
+          <article class="person-card card"><div class="person-cover cover-dark"></div><div class="person-avatar avatar-orange">J</div><h3>James Brown</h3><p>Community member</p><button class="btn btn-primary friend-button">Add friend</button></article>
+        </div>
+      </section>
+
+      <section class="view-panel" id="groupsView">
+        <div class="page-heading"><div><h1>Communities</h1><p>Find your people and share what you love.</p></div><button class="btn btn-primary" id="createGroup"><i data-lucide="plus"></i> Create group</button></div>
+        <div class="people-grid">
+          <article class="group-card card"><div class="group-art group-blue"><i data-lucide="camera"></i></div><div class="group-body"><h3>Photography Lovers</h3><p>Share your favourite photos and creative ideas.</p><small>1.2k members</small><button class="btn btn-primary group-button">Join community</button></div></article>
+          <article class="group-card card"><div class="group-art group-purple"><i data-lucide="music"></i></div><div class="group-body"><h3>Music & Entertainment</h3><p>Talk about music, movies and entertainment.</p><small>850 members</small><button class="btn btn-primary group-button">Join community</button></div></article>
+          <article class="group-card card"><div class="group-art group-green"><i data-lucide="trophy"></i></div><div class="group-body"><h3>Sports Community</h3><p>Connect with other sports fans.</p><small>640 members</small><button class="btn btn-primary group-button">Join community</button></div></article>
+        </div>
+      </section>
+
+      <section class="view-panel" id="savedView">
+        <div class="page-heading"><div><h1>Saved posts</h1><p>Keep the posts you want to revisit.</p></div></div>
+        <div class="empty-state card"><i data-lucide="bookmark"></i><h3>Your saved posts will appear here</h3><p>Save posts from your feed to find them later.</p></div>
+      </section>
+
+      <section class="view-panel" id="profileView">
+        <div class="page-heading"><div><h1>My profile</h1><p>Your GREAT CHAT identity.</p></div></div>
+        <div class="profile-card card"><div class="profile-cover"></div><div class="profile-details"><div class="profile-avatar" id="profileAvatar">G</div><h2 id="profileName">Welcome to GREAT CHAT</h2><p id="profileEmail">Sign in to view your account details.</p><span class="profile-tag">GREAT CHAT member</span></div></div>
+      </section>
+
+      <section class="view-panel" id="settingsView">
+        <div class="page-heading"><div><h1>Settings</h1><p>Manage your account and preferences.</p></div></div>
+        <div class="settings-card card"><h3>Account</h3><p>Sign in or create an account to manage your GREAT CHAT profile.</p><button class="btn btn-primary" id="settingsSignIn">Sign in / Create account</button><button class="btn btn-outline hidden" id="settingsSignOut">Sign out</button></div>
+      </section>
+
+    </section>
+
+    <aside class="right-sidebar">
+      <div class="right-card card">
+        <div class="right-card-heading"><h3>People you may know</h3><button class="text-button" data-open="friends">See all</button></div>
+        <div class="suggested-person"><span class="avatar avatar-purple">A</span><div><strong>Alex Morgan</strong><small>3 mutual friends</small></div><button class="add-person" aria-label="Add Alex"><i data-lucide="user-plus"></i></button></div>
+        <div class="suggested-person"><span class="avatar avatar-green">M</span><div><strong>Mary Johnson</strong><small>2 mutual friends</small></div><button class="add-person" aria-label="Add Mary"><i data-lucide="user-plus"></i></button></div>
+        <div class="suggested-person"><span class="avatar avatar-orange">J</span><div><strong>James Brown</strong><small>1 mutual friend</small></div><button class="add-person" aria-label="Add James"><i data-lucide="user-plus"></i></button></div>
+      </div>
+
+      <div class="right-card card">
+        <div class="right-card-heading"><h3>Popular communities</h3><button class="text-button" data-open="groups">Explore</button></div>
+        <div class="popular-group"><span class="popular-icon blue-bg"><i data-lucide="camera"></i></span><div><strong>Photography Lovers</strong><small>1.2k members</small></div></div>
+        <div class="popular-group"><span class="popular-icon purple-bg"><i data-lucide="music"></i></span><div><strong>Music & Entertainment</strong><small>850 members</small></div></div>
+        <div class="popular-group"><span class="popular-icon green-bg"><i data-lucide="trophy"></i></span><div><strong>Sports Community</strong><small>640 members</small></div></div>
+      </div>
+
+      <p class="footer-links">About · Privacy · Terms · Help<br>© 2026 GREAT CHAT</p>
+    </aside>
+  </main>
+
+  <nav class="mobile-nav">
+    <button class="mobile-link active" data-view="feed"><i data-lucide="house"></i><span>Home</span></button>
+    <button class="mobile-link" data-view="messages"><i data-lucide="message-circle"></i><span>Chats</span></button>
+    <button class="mobile-link create-mobile" id="mobileCreate"><i data-lucide="plus"></i><span>Post</span></button>
+    <button class="mobile-link" data-view="groups"><i data-lucide="users"></i><span>Groups</span></button>
+    <button class="mobile-link" data-view="profile"><i data-lucide="user-round"></i><span>Profile</span></button>
+  </nav>
+
+  <div class="modal-overlay hidden" id="authModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeAuth" aria-label="Close"><i data-lucide="x"></i></button>
+      <div class="modal-logo">G</div>
+      <h2 id="authTitle">Create your account</h2>
+      <p id="authSubtitle">Join the GREAT CHAT community.</p>
+      <form id="authForm">
+        <div class="form-field" id="nameField"><label for="fullName">Full name</label><input id="fullName" type="text" placeholder="Your full name" autocomplete="name"></div>
+        <div class="form-field"><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" required autocomplete="email"></div>
+        <div class="form-field"><label for="password">Password</label><input id="password" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password"></div>
+        <p class="form-message" id="authMessage" role="status"></p>
+        <button class="btn btn-primary auth-submit" id="authSubmit" type="submit">Create account</button>
+      </form>
+      <p class="auth-switch"><span id="switchPrompt">Already have an account?</span> <button id="switchAuth" type="button">Sign in</button></p>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="postModal">
+    <div class="modal-card post-modal">
+      <button class="modal-close" id="closePost" aria-label="Close"><i data-lucide="x"></i></button>
+      <h2>Create a post</h2>
+      <p>Share something with your community.</p>
+      <textarea id="postText" rows="5" placeholder="What's on your mind?"></textarea>
+      <button class="btn btn-primary auth-submit" id="publishPost">Publish post</button>
+      <p class="form-message" id="postMessage"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
